@@ -64,7 +64,7 @@ with st.sidebar:
     try:
         if uploaded_file is not None:
             df = load_data(uploaded_file)
-            st.success("Loaded uploaded workbook")
+            st.success("Data Upload successful")
         elif os.path.exists(DEFAULT_FILE):
             df = load_data(DEFAULT_FILE)
             st.info(f"Using sample file: `{DEFAULT_FILE}`")
@@ -78,18 +78,17 @@ with st.sidebar:
 # Key Data Section
 st.subheader("Key data")
 
-k1, k2, k3, k4 = st.columns(4)
+k1, k2, k3 = st.columns(3)
 k1.metric("Total records", f"{len(df):,}")
 k2.metric("Mean Salary", f"CA${df['salary'].mean():,.0f}")
 k3.metric("Median Salary", f"CA${df['salary'].median():,.0f}")
-k4.metric("Mode Salary", format_mode(df["salary"], prefix="CA$"))
 
-a1, a2 = st.columns(2)
+a1, a2, a3 = st.columns(3)
 a1.metric("Mean Age", f"{df['age'].mean():.1f} yrs")
 a2.metric("Median Age", f"{df['age'].median():.1f} yrs")
 
-st.markdown("**Mode Age (all values):**")
-st.info(format_mode(df["age"], suffix=" yrs"))
+st.write(f"**Mode Salary:** {format_mode(df['salary'], prefix='CA$')}")
+st.write(f"**Mode Age:** {format_mode(df['age'], suffix=' yrs')}")
 
 st.divider()
 
